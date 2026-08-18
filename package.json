@@ -1,0 +1,37 @@
+{
+  "name": "anon-chat",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n client,server -c cyan,magenta \"npm run dev:client\" \"npm run dev:server\"",
+    "dev:client": "npm --workspace client run dev",
+    "dev:server": "npm --workspace server run start:dev",
+    "build": "npm run build:client && npm run build:server",
+    "build:client": "npm --workspace client run build",
+    "build:server": "npm --workspace server run build",
+    "typecheck": "npm run typecheck:client && npm run typecheck:server",
+    "typecheck:client": "npm --workspace client run typecheck",
+    "typecheck:server": "npm --workspace server run typecheck",
+    "lint": "npm run lint:client && npm run lint:server",
+    "lint:client": "npm --workspace client run lint",
+    "lint:server": "npm --workspace server run lint",
+    "test": "npm run test:client && npm run test:server",
+    "test:client": "npm --workspace client run test",
+    "test:server": "npm --workspace server run test",
+    "test:e2e": "npm --workspace client run test:e2e",
+    "format": "prettier --write .",
+    "emulators": "firebase emulators:start --only auth,firestore"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "firebase-tools": "^15.25.1",
+    "prettier": "^3.5.3"
+  },
+  "engines": {
+    "node": ">=22.22.0"
+  }
+}

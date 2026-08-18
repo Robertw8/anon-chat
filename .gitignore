@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.local
+.DS_Store
+playwright-report/
+test-results/
+firebase-debug.log
+firestore-debug.log
+
